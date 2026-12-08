@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evo-ai"
+version = "1.0.0"
+description = "100% local, privacy-first Apple Silicon macOS voice assistant with wake word, speaker verification, Vision OCR screen control, and multi-step automation."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.30.0",
+    "mlx-lm>=0.30.0",
+    "mlx-whisper>=0.4.0",
+    "huggingface_hub>=0.25.0",
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "sounddevice>=0.5.0",
+    "soundfile>=0.12.1",
+    "sherpa-onnx>=1.10.0",
+    "pillow>=10.0.0",
+    "PyAutoGUI>=0.9.54",
+    "pyobjc-core>=11.0",
+    "pyobjc-framework-Cocoa>=11.0",
+    "pyobjc-framework-Quartz>=11.0",
+    "pyobjc-framework-Vision>=11.0",
+]
+
+[project.scripts]
+evo-ai = "src.app:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

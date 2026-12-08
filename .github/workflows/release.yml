@@ -1,0 +1,50 @@
+name: Build & Release EVO AI (macOS arm64)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-release:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for icon generation
+        run: python3 -m pip install pillow
+
+      - name: Download lightweight wake-word & speaker ONNX models for bundle
+        run: |
+          mkdir -p data/models/speaker_verification
+          curl -fsSL -o data/models/kws.tar.bz2 \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/kws-models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20.tar.bz2
+          tar -xf data/models/kws.tar.bz2 -C data/models
+          rm -f data/models/kws.tar.bz2
+          curl -fsSL -o data/models/speaker_verification/speaker_model.onnx \
+            https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/nemo_en_titanet_small.onnx
+
+      - name: Build EVO AI.app, DMG, and ZIP
+        run: |
+          chmod +x scripts/build_macos_app.sh install.sh "Install & Run EVO.command"
+          ./scripts/build_macos_app.sh
+
+      - name: Upload GitHub Release assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/EVO-AI-macOS-arm64.dmg
+            dist/EVO-AI-macOS-arm64.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

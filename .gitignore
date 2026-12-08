@@ -1,0 +1,31 @@
+# Python environments & caches
+.venv/
+.venv-1/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# macOS / Editor
+.DS_Store
+.vscode/
+.env
+
+# Personal runtime data, logs, screenshots, voice recordings, and voiceprints (NEVER commit)
+data/logs/
+data/memory/
+data/screenshots/
+data/voice/
+data/models/*.tar.bz2
+data/models/ChaturAI_backup_before_EVO/
+data/models/sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20/
+data/models/speaker_verification/
+data/models/keywords_raw.txt
+
+# Local historical backups / archives
+src_before_EVO/
+tests_before_EVO/
+zips/
