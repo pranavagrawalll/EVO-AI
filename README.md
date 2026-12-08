@@ -1,82 +1,241 @@
-# EVO AI — Local Privacy-First Voice Assistant for macOS
+# EVO AI — Your Personal AI Desktop Assistant
 
-EVO AI is an offline, privacy-first personal macOS assistant built for Apple Silicon (`M1 / M2 / M3 / M4`). Every model runs locally on your Mac:
+**A local-first, privacy-focused voice assistant for macOS.**
 
-- **Wake Word (`"Hey EVO"`)**: Sherpa-ONNX streaming keyword spotter
-- **Speaker Verification**: Local speaker embedding profile (enrolls your voice on first launch so only you trigger EVO)
-- **Speech-to-Text**: `mlx-whisper` (`whisper-small-mlx`, English + Roman Hinglish)
-- **Local Reasoning & Planning**: `mlx-lm` (`Qwen3-8B-4bit`) + fast deterministic rules
-- **Screen Vision & Clicks**: Apple Vision OCR (`VNRecognizeTextRequest`) + floating `EVO AI` status pill
-- **macOS Control**: Any installed `.app`, Brave/Safari/Chrome tabs, same-page search, up to 15-step sequential commands, media/volume controls, Apple Notes, Reminders, Timers, and live keyboard/mouse takeover safety
+EVO AI is a personal desktop assistant designed to make your Mac easier to control through natural conversation. It combines on-device AI, voice recognition, wake-word detection, speaker verification, screen understanding, and desktop automation.
 
----
+Instead of relying on cloud-based AI for its core reasoning, EVO AI is built around local models and macOS technologies to keep its AI processing on your device.
 
-## Requirements
-
-- **Mac**: Apple Silicon (`arm64` — M1, M2, M3, M4 or newer)
-- **OS**: macOS 14 Sonoma or newer
-- **Python**: Python `3.11+` (`brew install python@3.12` if not already installed)
-- **Disk**: ~6 GB free space on first launch (for local Whisper + Qwen3-8B-4bit weights cached in `~/.cache/huggingface`)
+**Download EVO AI:** [Latest macOS Release](https://github.com/pranavagrawalll/EVO-AI/releases/latest)
 
 ---
 
-## Download & Install (For Friends / End Users)
+## ✨ Features
 
-### Option 1: Download the Standalone `.dmg` App (Easiest)
-1. Go to the **Releases** page on GitHub and download **`EVO-AI-macOS-arm64.dmg`** (or `EVO-AI-macOS-arm64.zip`).
-2. Open the `.dmg` and drag **`EVO AI.app`** into **`Applications`**.
-3. **First launch**: Right-click `EVO AI.app` in Applications -> **Open** -> click **Open** (standard macOS step for unsigned open-source apps).
-4. Grant macOS permissions when asked (**Microphone**, **Accessibility**, **Screen Recording**, and **Automation** in *System Settings -> Privacy & Security*).
-5. On first run, EVO sets up its isolated environment in `~/Library/Application Support/EVO AI`, checks local models, and walks you through recording **6 quick `"Hey EVO"` samples** so it locks onto **your** voice.
+### 🎙️ Voice Interaction
+- Wake-word detection using Sherpa-ONNX.
+- Custom wake phrase: **Hey EVO**.
+- Speech-to-text using MLX Whisper.
+- Natural-language interaction in English and Hinglish.
+- Local speaker-verification system.
+- Voice responses using text-to-speech.
 
-### Option 2: Download / Clone from GitHub & Double-Click
+### 🧠 Local AI Intelligence
+- On-device reasoning using Qwen3-8B-4bit.
+- MLX and MLX-LM optimized for Apple Silicon.
+- Natural-language command understanding.
+- Multi-step task planning.
+- No cloud AI inference required for the core assistant.
+
+### 🖥️ macOS Automation
+- Open and control applications.
+- Interact with supported browser workflows.
+- Perform keyboard and mouse actions.
+- Execute sequential automation tasks.
+- Control media playback and volume.
+- Work with Apple Notes and Reminders.
+- Set and manage timers.
+
+### 👁️ Screen Understanding
+- Screen reading using Apple Vision OCR.
+- Understand visible text and interface elements.
+- Support screen-based interaction and clicking.
+- Floating EVO AI status overlay.
+
+### 🛡️ Privacy & Safety
+- Local AI inference.
+- Local voice processing and speaker verification.
+- Sensitive actions require confirmation.
+- Physical user input is designed to interrupt automation.
+- macOS permissions are respected; EVO does not bypass system security.
+
+---
+
+## 📥 Download & Installation
+
+**Option 1 — Download the macOS application**
+
+Visit the [EVO AI Releases](https://github.com/pranavagrawalll/EVO-AI/releases) page.
+
+Download either:
+
+- `EVO-AI-macOS-arm64.dmg`
+- `EVO-AI-macOS-arm64.zip`
+
+For the DMG:
+
+1. Open the downloaded DMG file.
+2. Drag `EVO AI.app` into your Applications folder.
+3. Right-click the app and select **Open** on the first launch if macOS blocks the unsigned application.
+4. Grant the required macOS permissions.
+5. Complete the initial setup and voice-enrollment process.
+
+**First-launch requirements:** The app prepares its isolated Python environment and installs the required dependencies. Internet access may be required to download dependencies and AI models. Subsequent AI inference is designed to run locally.
+
+**Option 2 — Install from source**
+
+Requirements:
+- Apple Silicon Mac (M1 or newer)
+- macOS 14 Sonoma or newer
+- Python 3.11+
+- Approximately 6 GB of initial free disk space (actual requirements may vary with model downloads)
+
+Clone the repository:
+
 ```bash
-git clone https://github.com/pranavagrawalll/EVO-AI.git evo-ai
-cd evo-ai
+git clone https://github.com/pranavagrawalll/EVO-AI.git
+cd EVO-AI
+```
+
+Run the installer:
+
+```bash
+chmod +x install.sh
 ./install.sh
 ```
-Or simply unzip the GitHub download and double-click **`Install & Run EVO.command`**.
+
+The installer prepares the environment, installs dependencies, checks local models and starts EVO AI.
 
 ---
 
-## Voice Commands Cheat Sheet
+## 💬 Example Voice Commands
 
-- **Wake & Control**: `"Hey EVO"` · `"Stop EVO"` (standby) · `"Shut down EVO"` (exit) · move mouse/type anytime to cancel immediately
-- **Apps & Browsers**: `"Open Brave"`, `"Open YouTube"`, `"Close left tab in Brave"`, `"Switch to right tab"`, `"Open Instagram"`
-- **Same-Page Search & Clicks**: `"Search Matrices"` (searches inside already-open YouTube/Instagram/etc.), `"Click on the Matrix video"`, `"Click on the video once"`
-- **Media & Volume**: `"Pause this video"`, `"Resume video"`, `"Fast forward 20 seconds"`, `"Rewind 10 seconds"`, `"Fullscreen"`, `"Captions"`, `"Set volume to 50 percent"`, `"Increase volume by 20"`, `"Mute volume"`
-- **Timers, Notes & Reminders**: `"Set a timer of 5 minutes"`, `"Display the timer"`, `"Take a note Buy charger"`, `"Remind me to submit assignment"`
-- **Multi-Step Automation (up to 15 steps)**:
-  `"Open Brave, open YouTube, search Engineering Mathematics, wait 2 seconds, click on first year engineering matrix, pause this video, set volume to 50 percent, and create a note Review Matrices"`
+Some examples of the intended interaction style:
+
+| Category | Example |
+|---|---|
+| Wake EVO | Hey EVO |
+| Applications | Open Brave |
+| Websites | Open YouTube |
+| Browser | Search for engineering mathematics |
+| Screen | Read my screen |
+| Media | Pause this video |
+| Volume | Set volume to 50 percent |
+| Notes | Take a note: Buy a charger |
+| Reminders | Remind me to submit my assignment |
+| Timers | Set a timer for 5 minutes |
+| Standby | Thank you EVO |
+| Exit | Shut down EVO |
+
+EVO AI is designed to understand conversational instructions and combine compatible actions into multi-step workflows.
 
 ---
 
-## Build Standalone `.app` & `.dmg` Locally
+## ⚙️ Technology Stack
 
-```bash
-chmod +x scripts/build_macos_app.sh install.sh "Install & Run EVO.command"
-./scripts/build_macos_app.sh
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Local LLM | Qwen3-8B-4bit |
+| AI Inference | MLX, MLX-LM |
+| Speech Recognition | MLX Whisper |
+| Wake-Word Detection | Sherpa-ONNX |
+| Speaker Verification | Sherpa-ONNX |
+| Screen Understanding | Apple Vision OCR |
+| Audio Processing | SoundDevice, SoundFile, NumPy |
+| macOS Integration | PyObjC, Quartz |
+| Desktop Automation | PyAutoGUI and macOS automation |
+
+---
+
+## 🏗️ Project Structure
+
+```text
+EVO-AI/
+│
+├── .github/
+│   └── workflows/
+│
+├── data/
+│   └── models/
+│
+├── scripts/
+│   └── build_macos_app.sh
+│
+├── src/
+│   ├── app.py
+│   ├── main.py
+│   ├── automation/
+│   ├── brain/
+│   ├── core/
+│   ├── ui/
+│   └── voice/
+│
+├── tests/
+│
+├── install.sh
+├── Install & Run EVO.command
+├── requirements.txt
+├── pyproject.toml
+└── README.md
 ```
 
-Outputs in `dist/`:
-- `dist/EVO AI.app`
-- `dist/EVO-AI-macOS-arm64.dmg`
-- `dist/EVO-AI-macOS-arm64.zip`
+---
+
+## 🔐 Privacy
+
+EVO AI is designed around a local-first architecture.
+
+- Core AI reasoning runs on the Mac.
+- Voice processing and speaker verification are designed to happen locally.
+- Personal voice enrollment data should remain on the device.
+- No cloud AI service is required for core reasoning.
+- Initial installation and model downloads may require an internet connection.
+- macOS permissions remain under the user's control.
 
 ---
 
-## Pushing Cleanly to GitHub
+## 🚧 Development Status
 
-Personal voiceprints (`data/voice/`), screenshots (`data/screenshots/`), `.venv/`, and backups are excluded via `.gitignore`.
-To push source + release workflow to GitHub:
+EVO AI is actively being developed.
 
-```bash
-git init
-git add .
-git commit -m "Release EVO AI standalone macOS assistant"
-git branch -M main
-git remote add origin https://github.com/pranavagrawalll/EVO-AI.git
-git push -u origin main
-git tag v1.0.0
-git push origin v1.0.0   # automatically triggers GitHub Release DMG build, or upload dist/EVO-AI-macOS-arm64.dmg manually
-```
+The repository and macOS application are publicly available, but this release is still marked as a pre-release.
+
+Current development priorities include:
+- Improving wake-word detection reliability.
+- Validating speaker-verification accuracy.
+- Testing physical user takeover and automation cancellation.
+- Improving end-to-end voice interaction.
+- Expanding automation reliability and compatibility.
+
+Some features may behave differently depending on macOS permissions, application versions and system configuration.
+
+---
+
+## 🗺️ Roadmap
+
+- [x] Local AI architecture
+- [x] MLX-based local language model integration
+- [x] Speech recognition integration
+- [x] Wake-word detection integration
+- [x] Speaker-verification integration
+- [x] macOS automation architecture
+- [x] Screen-reading integration
+- [x] Initial macOS application packaging
+- [ ] Improve wake-word reliability
+- [ ] Validate complete voice interaction
+- [ ] Improve automation cancellation and safety
+- [ ] Expand supported application workflows
+- [ ] Windows support
+- [ ] Android application
+- [ ] Further personalization and memory features
+
+---
+
+## 👨‍💻 Developer
+
+**Pranav Mohan Agrawal**
+
+GitHub: [@pranavagrawalll](https://github.com/pranavagrawalll)
+
+---
+
+## ⚠️ Disclaimer
+
+EVO AI is an independent personal software project under active development. It is provided for experimentation, learning and personal productivity. Features and reliability may change between releases.
+
+Use automation responsibly and review sensitive actions before confirming them.
+
+---
+
+**EVO AI — Your Mac. Your Assistant. Your Control.**
